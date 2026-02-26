@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EduHub — Educational Resource Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --cream: #f5f0e8;
+    --sage: #4a7c59;
+    --gold: #c9a84c;
+    --rust: #b85c38;
+    --light: #faf8f3;
+    --muted: #7a7060;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAVBAR */
+  nav.navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .navbar .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+
+  .navbar .logo span { color: var(--sage); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--sage);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--ink);
+    transition: all 0.3s;
+  }
+
+  /* SECTIONS */
+  section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 5rem;
+  }
+
+  /* HOME */
+  #home {
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #home::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,124,89,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #home::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 10%;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #introduction {
+    max-width: 750px;
+    margin-bottom: 3rem;
+  }
+
+  .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 2px;
+    background: var(--sage);
+  }
+
+  #introduction h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  #introduction h1 em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  #introduction p {
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 560px;
+  }
+
+  #featured {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 900px;
+  }
+
+  .featured-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.75rem;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+
+  .featured-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .featured-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+
+  .featured-card p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--sage);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.65rem;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+  }
+
+  /* CATEGORIES */
+  #categories-section {
+    background: var(--ink);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #categories-section::before {
+    content: 'LEARN';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 18vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-header .eyebrow { color: var(--gold); }
+  .section-header .eyebrow::before { background: var(--gold); }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: white;
+    line-height: 1.1;
+  }
+
+  #categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .category-item {
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .category-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--sage);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .category-item:hover::before { opacity: 1; }
+
+  .category-item > * { position: relative; z-index: 1; }
+
+  .category-item .icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+
+  .category-item h4 {
+    font-weight: 500;
+    font-size: 1rem;
+    color: white;
+    margin-bottom: 0.3rem;
+  }
+
+  .category-item span {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  #resources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .resource-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+
+  .resource-card:hover { background: rgba(255,255,255,0.09); }
+
+  .res-icon {
+    width: 42px; height: 42px;
+    background: var(--gold);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .resource-card h4 {
+    font-size: 0.95rem;
+    color: white;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+  }
+
+  .resource-card p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--cream);
+    position: relative;
+  }
+
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    max-width: 1100px;
+  }
+
+  #about .section-header h2 { color: var(--ink); }
+  #about .section-header .eyebrow { color: var(--rust); }
+  #about .section-header .eyebrow::before { background: var(--rust); }
+
+  #mission {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    border: 1px solid rgba(0,0,0,0.07);
+    height: fit-content;
+  }
+
+  #mission h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  #mission p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .value-tag {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: var(--cream);
+    color: var(--sage);
+    border: 1px solid rgba(74,124,89,0.2);
+  }
+
+  #contact h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+    font-weight: 700;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.07);
+    text-decoration: none;
+    color: var(--ink);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .contact-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: var(--rust);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .contact-info { flex: 1; }
+  .contact-info strong { display: block; font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+  .contact-info span { font-size: 0.8rem; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 2rem 4rem;
+    font-size: 0.85rem;
+  }
+
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav.navbar { padding: 1rem 1.5rem; }
+    section { padding: 7rem 1.5rem 4rem; }
+
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cream);
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+    }
+
+    .nav-links.open { display: flex; }
+    .nav-links a { font-size: 1.2rem; }
+
+    .hamburger { display: flex; z-index: 101; position: relative; }
+
+    #featured { grid-template-columns: 1fr; }
+    #categories { grid-template-columns: 1fr 1fr; }
+    #resources { grid-template-columns: 1fr; }
+
+    #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  /* ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="#home" class="logo">Edu<span>Hub</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#categories-section">Categories</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HOME SECTION -->
+<section id="home">
+  <div id="introduction">
+    <div class="eyebrow">Welcome to EduHub</div>
+    <h1>Learn <em>Anything,</em><br/>Anytime.</h1>
+    <p>A curated hub of world-class educational resources — from beginner guides to expert deep-dives — all in one beautiful, easy-to-navigate space.</p>
+  </div>
+
+  <div id="featured">
+    <div class="featured-card reveal">
+      <span class="badge">New</span>
+      <div class="card-icon">🧪</div>
+      <h3>Science & Technology</h3>
+      <p>Explore the frontiers of human knowledge with cutting-edge courses and articles.</p>
+    </div>
+    <div class="featured-card reveal" style="transition-delay:0.1s">
+      <span class="badge">Popular</span>
+      <div class="card-icon">📐</div>
+      <h3>Mathematics</h3>
+      <p>From algebra basics to advanced calculus — structured, clear, and engaging.</p>
+    </div>
+    <div class="featured-card reveal" style="transition-delay:0.2s">
+      <span class="badge">Editor's Pick</span>
+      <div class="card-icon">🌍</div>
+      <h3>Humanities</h3>
+      <p>History, philosophy, literature — discover ideas that shaped our world.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES SECTION -->
+<section id="categories-section">
+  <div class="section-header reveal">
+    <div class="eyebrow">Browse by Topic</div>
+    <h2>Explore All<br/>Categories</h2>
+  </div>
+
+  <div id="categories">
+    <div class="category-item reveal">
+      <div class="icon">💻</div>
+      <h4>Computer Science</h4>
+      <span>142 resources</span>
+    </div>
+    <div class="category-item reveal" style="transition-delay:0.05s">
+      <div class="icon">🔬</div>
+      <h4>Natural Sciences</h4>
+      <span>98 resources</span>
+    </div>
+    <div class="category-item reveal" style="transition-delay:0.1s">
+      <div class="icon">📖</div>
+      <h4>Literature</h4>
+      <span>76 resources</span>
+    </div>
+    <div class="category-item reveal" style="transition-delay:0.15s">
+      <div class="icon">🎨</div>
+      <h4>Arts & Design</h4>
+      <span>54 resources</span>
+    </div>
+    <div class="category-item reveal" style="transition-delay:0.2s">
+      <div class="icon">📊</div>
+      <h4>Economics</h4>
+      <span>67 resources</span>
+    </div>
+    <div class="category-item reveal" style="transition-delay:0.25s">
+      <div class="icon">🧠</div>
+      <h4>Psychology</h4>
+      <span>89 resources</span>
+    </div>
+  </div>
+
+  <div id="resources">
+    <div class="resource-card reveal">
+      <div class="res-icon">📹</div>
+      <div>
+        <h4>Intro to Machine Learning</h4>
+        <p>Video course · 12 hrs · Beginner friendly</p>
+      </div>
+    </div>
+    <div class="resource-card reveal" style="transition-delay:0.1s">
+      <div class="res-icon">📄</div>
+      <div>
+        <h4>History of Modern Art</h4>
+        <p>Reading guide · 45 min · All levels</p>
+      </div>
+    </div>
+    <div class="resource-card reveal" style="transition-delay:0.2s">
+      <div class="res-icon">🎙️</div>
+      <div>
+        <h4>Behavioral Economics Podcast</h4>
+        <p>Audio series · 8 episodes · Intermediate</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-header reveal">
+        <div class="eyebrow">Our Story</div>
+        <h2>Built for<br/>Curious Minds</h2>
+      </div>
+      <div id="mission" class="reveal">
+        <h3>Mission Statement</h3>
+        <p>EduHub was founded on the belief that quality education should be accessible to everyone, everywhere. We curate the best learning resources from across the web and organize them into a beautiful, intuitive experience.</p>
+        <p>We partner with leading educators, institutions, and creators to ensure every resource meets our high standards for accuracy, clarity, and engagement.</p>
+        <div class="values">
+          <span class="value-tag">Accessibility</span>
+          <span class="value-tag">Quality</span>
+          <span class="value-tag">Curiosity</span>
+          <span class="value-tag">Community</span>
+          <span class="value-tag">Growth</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div id="contact" class="reveal">
+        <h3>Contact Information</h3>
+        <div class="contact-items">
+          <a href="mailto:hello@eduhub.io" class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-info">
+              <strong>Email Us</strong>
+              <span>hello@eduhub.io</span>
+            </div>
+          </a>
+          <a href="tel:+11234567890" class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-info">
+              <strong>Call Us</strong>
+              <span>+1 (123) 456-7890</span>
+            </div>
+          </a>
+          <a href="#" class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-info">
+              <strong>Our Office</strong>
+              <span>123 Learning Lane, San Francisco, CA</span>
+            </div>
+          </a>
+          <a href="#" class="contact-item">
+            <div class="contact-icon">🐦</div>
+            <div class="contact-info">
+              <strong>Follow on X</strong>
+              <span>@EduHubOfficial</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <strong>EduHub</strong> — All rights reserved. Built for learners everywhere.</p>
+</footer>
+
+<script>
+  // SPA smooth scroll & active nav
+  const navLinks = document.querySelectorAll('.nav-links a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      // close mobile menu
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  hamburger.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
